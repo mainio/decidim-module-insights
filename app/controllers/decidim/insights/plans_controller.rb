@@ -34,7 +34,10 @@ module Decidim
       private
 
       def current_area
-        @current_area ||= Area.find_by(slug: params[:area_slug])
+        # This is scoped to current organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
+        @current_area ||= Area.joins(:section).merge(Decidim::Insights::Section.where(organization: current_organization)).find_by(slug: params[:area_slug])
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
 
       def current_plan

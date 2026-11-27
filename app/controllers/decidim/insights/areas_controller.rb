@@ -76,6 +76,8 @@ module Decidim
       end
 
       def detail_categories
+        # current_section already scopes for current organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         Decidim::Category.joins(:categorizations).where(
           participatory_space: current_section,
           decidim_categorizations: {
@@ -83,6 +85,7 @@ module Decidim
             categorizable_id: @area.details
           }
         ).order(:weight).uniq
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
     end
   end
